@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>领取你的冬日祝福</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                150deg, #f7eddf, #cda785
+            );
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .card {
+            width: 80%;
+            max-width: 360px;
+            background: #fffaf2;
+            padding: 35px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px #79513433;
+            color: #66432e;
+        }
+
+        .icon {
+            font-size: 60px;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        #blessing {
+            font-size: 19px;
+            line-height: 2;
+            margin: 30px 10px;
+            min-height: 120px;
+        }
+
+        button {
+            background: #97603d;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 35px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #96745b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">🧣</div>
+
+    <h2>你的冬日专属祝福</h2>
+
+    <p id="blessing"></p>
+
+    <button onclick="draw()">再抽一次 ✨</button>
+
+    <div class="footer">
+        来自 iFLYTEK 的冬日暖意
+    </div>
+
+</div>
+
+<script>
+
+const blessings = [
+    "愿你三冬暖，愿你春不寒。",
+    "愿你所遇皆温柔，所行皆坦途。",
+    "愿这个冬天，有热茶，也有拥抱。",
+    "愿你的努力都能开花结果。",
+    "愿你眼里有光，心中有爱。",
+    "愿所有美好都与你不期而遇。",
+    "愿你所得皆所期，所失皆无碍。",
+    "愿你忙有所值，闲有所趣。",
+    "愿你在平凡的日子里闪闪发光。",
+    "愿你一路生花，岁岁欢喜。",
+    "愿你有勇气出发，也有底气回家。",
+    "愿你的未来比想象中更加美好。",
+    "愿你今天的快乐没有上限。",
+    "愿你永远保持热爱，奔赴山海。",
+    "愿这个冬天的遗憾，成为春天的惊喜。"
+];
+
+let lastIndex = -1;
+
+function draw() {
+
+    let index;
+
+    do {
+        index = Math.floor(
+            Math.random() * blessings.length
+        );
+    } while (
+        index === lastIndex && blessings.length > 1
+    );
+
+    lastIndex = index;
+
+    document.getElementById("blessing").textContent =
+        blessings[index];
+}
+
+draw();
+
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) draw();
+});
+
+</script>
+
+</body>
+</html>
